@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoScope IDE — マイコン開発 × 建物エネルギーシミュレーション</title>
+<meta name="description" content="EcoScope IDE は、マイコン（ESP32・Arduino・Raspberry Pi Pico）の開発と、建物のエネルギーシミュレーションを 1 本のアプリで行える Windows 向けツールです。">
+<style>
+  :root {
+    --bg: #0c0c10;
+    --panel: #17171c;
+    --panel2: #1e1e25;
+    --line: #2a2a33;
+    --text: #e8e8ee;
+    --sub: #9aa0a6;
+    --accent: #00ffcc;
+    --warm: #ffb300;
+    --coral: #ff8a65;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+    line-height: 1.75;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ヘッダー */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(12, 12, 16, 0.86);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 800; letter-spacing: .04em; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--sub); margin-left: 22px; font-size: 14px; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ヒーロー */
+  .hero { padding: 80px 0 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 520px;
+    background: radial-gradient(closest-side, rgba(0, 255, 204, .18), transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .2em; font-weight: 700; }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 76px); font-weight: 900; letter-spacing: .02em; margin: 14px 0 10px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--sub); font-size: 18px; max-width: 680px; margin: 0 auto; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 28px 0 34px; }
+  .pill {
+    font-size: 13px; padding: 6px 14px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+  }
+  .pill b { color: var(--accent); font-weight: 700; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 15px;
+    border: 1px solid var(--accent); color: var(--bg); background: var(--accent);
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+
+  .shot {
+    margin: 52px auto 0; max-width: 1000px; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 255, 204, .08);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .caption { color: var(--sub); font-size: 13px; text-align: center; margin-top: 10px; }
+
+  /* セクション */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head .no { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .2em; }
+  .sec-head h2 { font-size: 34px; font-weight: 800; margin-top: 6px; }
+  .sec-head p { color: var(--sub); max-width: 680px; margin-top: 8px; }
+
+  /* 機能カード */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card .ic { font-size: 28px; }
+  .card h3 { font-size: 18px; margin: 10px 0 6px; }
+  .card p { color: var(--sub); font-size: 14px; }
+
+  /* エディタ */
+  .split { display: grid; gap: 22px; }
+  .split figure { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .split img { display: block; width: 100%; height: auto; }
+  .split figcaption { padding: 12px 16px; color: var(--sub); font-size: 13px; border-top: 1px solid var(--line); }
+
+  /* シミュレーター */
+  .sim { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sim .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .sim h3 { color: var(--warm); font-size: 17px; margin-bottom: 8px; }
+  .sim ul { list-style: none; color: var(--sub); font-size: 14px; }
+  .sim li::before { content: "▸ "; color: var(--warm); }
+  .sim li { margin: 4px 0; }
+  @media (max-width: 760px) { .sim { grid-template-columns: 1fr; } nav { display: none; } }
+
+  /* はじめかた */
+  .steps { counter-reset: s; display: grid; gap: 14px; }
+  .step {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 20px 70px;
+    position: relative;
+  }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    position: absolute; left: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; color: var(--bg); background: var(--accent);
+  }
+  .step h3 { font-size: 17px; }
+  .step p { color: var(--sub); font-size: 14px; }
+  pre {
+    margin-top: 10px; background: #0a0a0d; border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; overflow-x: auto; color: var(--accent); font-family: Consolas, "Courier New", monospace; font-size: 14px;
+  }
+
+  /* 表 */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  th { color: var(--sub); font-weight: 600; }
+  td:first-child { color: var(--accent); white-space: nowrap; }
+
+  /* 注意 */
+  .note {
+    background: rgba(255, 179, 0, .08); border: 1px solid rgba(255, 179, 0, .35); color: #ffd98a;
+    border-radius: 12px; padding: 16px 20px; font-size: 14px;
+  }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--sub); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">⚡ Eco<span>Scope</span> IDE</div>
+    <nav>
+      <a href="#features">機能</a>
+      <a href="#editor">エディタ</a>
+      <a href="#simulator">シミュレーター</a>
+      <a href="#start">はじめかた</a>
+      <a href="#specs">仕様</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">MICROCONTROLLER × BUILDING ENERGY</div>
+      <h1>Eco<em>Scope</em> IDE</h1>
+      <p class="lead">マイコン開発 ✕ 建物エネルギーシミュレーション。<br>1 本のアプリで、書いて・書き込んで・見て・シミュレートする。</p>
+
+      <div class="pills">
+        <span class="pill"><b>VERSION</b> v3.00-Ultimate</span>
+        <span class="pill"><b>STATUS</b> 正式版</span>
+        <span class="pill"><b>PLATFORM</b> Windows</span>
+        <span class="pill"><b>PYTHON</b> 3.15</span>
+        <span class="pill"><b>BOARDS</b> ESP32 · Arduino · Pico</span>
+        <span class="pill"><b>LANG</b> 日本語 / English</span>
+      </div>
+
+      <div class="btns">
+        <a class="btn" href="https://github.com/NeoNeko-code/EcoScope-IDE-Project">GitHub で見る</a>
+        <a class="btn ghost" href="#start">はじめかた</a>
+      </div>
+
+      <div class="shot">
+        <img src="assets/dashboard.png" alt="EcoScope IDE 建物エネルギーシミュレーター（ダッシュボード）">
+      </div>
+      <p class="caption">建物エネルギーシミュレーター（期間：おすすめ 12/11〜12/18・192 時間）</p>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">01 — FEATURES</div>
+        <h2>機能</h2>
+        <p>マイコンの開発から、建物の省エネ・ZEB 検討まで。</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ic">📝</div><h3>コードエディタ</h3><p>Arduino / C++ / Python を、複数タブで同時に編集。折りたたみ・シンボル一覧にも対応。</p></div>
+        <div class="card"><div class="ic">🔌</div><h3>書き込みウィザード</h3><p>ボードを選んで、ESP32・Arduino・Pico へ書き込み。Arduino CLI は自動で取得・配置。</p></div>
+        <div class="card"><div class="ic">📡</div><h3>シリアルモニター</h3><p>ボーレート・文字コード・改行を選んで、通信内容の表示と送信をその場で確認。</p></div>
+        <div class="card"><div class="ic">📶</div><h3>Wi-Fi 設定 &amp; テスト</h3><p>マイコンの Wi-Fi 接続を設定して、すぐに確かめられます。</p></div>
+        <div class="card"><div class="ic">📈</div><h3>リアルタイム監視</h3><p>センサーの値をライブグラフで表示。ログファイルの新しい行も確認できます。</p></div>
+        <div class="card"><div class="ic">🧩</div><h3>拡張機能 API</h3><p>機能を後から足せる仕組み（Extension API v1）。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="editor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">02 — EDITOR</div>
+        <h2>コードエディタ</h2>
+        <p>対応ファイルは <code>.ino</code> ・ <code>.cpp</code> / <code>.h</code> ・ <code>.py</code>。複数タブで同時に編集できます。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="assets/editor_ino.png" alt="コードエディタ（Arduino .ino の編集画面）">
+          <figcaption>Arduino（.ino）の編集画面。関数の一覧（Function Graph）も見えます。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/editor_py.png" alt="コードエディタ（Python .py の編集画面）">
+          <figcaption>Python（.py）の編集画面。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulator">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">03 — SIMULATOR</div>
+        <h2>建物エネルギーシミュレーター</h2>
+        <p>建物の条件を入れると、1 時間ごとの室温と電力収支を計算します。気象データは Open-Meteo から取得（APIキー不要）。</p>
+      </div>
+      <div class="sim">
+        <div class="box">
+          <h3>入力できること</h3>
+          <ul>
+            <li>建物：断熱（U 値）・窓・向き・熱容量・換気</li>
+            <li>空調：暖房・冷房の設定温度、運転時間、COP</li>
+            <li>利用：在室人数、在室時間、機器発熱、照明</li>
+            <li>発電・蓄電：太陽光・風車・蓄電池（自家消費 / 売電）</li>
+            <li>料金：買電単価・売電単価</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>結果と期間</h3>
+          <ul>
+            <li>期間は「過去日数」か、日付範囲（例：12/11〜12/18・192 時間）で指定</li>
+            <li>過去の再現と、今後 8 日間の予測を、途切れのない時間軸で表示</li>
+            <li>観測 CSV を読み込むと、実測の室温と比べられます</li>
+            <li>ダッシュボード・グラフ・表・レポート、Excel 出力に対応</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">04 — GET STARTED</div>
+        <h2>はじめかた</h2>
+        <p>Python 3.15 以降と、Windows 10 / 11 が必要です。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>リポジトリを取得する</h3>
+          <p>GitHub からダウンロードするか、Git で取得します。</p>
+          <pre>git clone https://github.com/NeoNeko-code/EcoScope-IDE-Project.git</pre>
+        </div>
+        <div class="step">
+          <h3>必要なパッケージを入れる</h3>
+          <p>主なパッケージは customtkinter、pygame-ce、openpyxl です。</p>
+          <pre>pip install customtkinter pygame-ce openpyxl</pre>
+        </div>
+        <div class="step">
+          <h3>起動する</h3>
+          <p>アプリ本体は EcoScopev3IDE.py です。</p>
+          <pre>python EcoScopev3IDE.py</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">05 — SPECS</div>
+        <h2>仕様</h2>
+      </div>
+      <table>
+        <tr><td>バージョン</td><td>v3.00-Ultimate（正式版）</td></tr>
+        <tr><td>対応 OS</td><td>Windows 10 / 11</td></tr>
+        <tr><td>Python</td><td>3.15 以降</td></tr>
+        <tr><td>対応ボード</td><td>ESP32 系（Dev Module、S2、S3、C3、ESP32-CAM など）、Arduino 系（Uno、Nano、Mega 2560、Leonardo、Uno R4、Nano ESP32 など）、Raspberry Pi Pico（RP2040 / W）</td></tr>
+        <tr><td>シリアル</td><td>9600 / 115200 / 921600 bps、UTF-8 / Shift-JIS / ASCII</td></tr>
+        <tr><td>シミュレーション</td><td>1 時間刻み。気象データは Open-Meteo（APIキー不要）</td></tr>
+        <tr><td>言語</td><td>日本語 / English（起動画面の設定で切り替え）</td></tr>
+        <tr><td>ライセンス</td><td>独自の利用規約（License.txt を参照）</td></tr>
+      </table>
+      <p class="note" style="margin-top:22px;">⚠️ 建物シミュレーターの結果は、入力条件と気象データに基づく<strong>試算値</strong>です。実際の値とは異なることがあります。電気代の年換算は、期間の値を 365 日分へ単純換算したもので、季節差は含みません。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© EcoScope IDE — 利用規約は License.txt を参照してください。</div>
+    <div><a href="https://github.com/NeoNeko-code/EcoScope-IDE-Project">GitHub</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
+
