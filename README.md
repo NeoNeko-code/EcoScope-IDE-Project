@@ -87,6 +87,7 @@
 ---
 
 ## 🏢 建物エネルギーシミュレーター
+<img width="1100" height="763" alt="image" src="https://github.com/user-attachments/assets/1e42c007-a8cb-414f-a9b9-cc63bd4ddbaa" />
 
 建物の条件を入れると、**1 時間ごとの室温と電力収支**を計算します。
 
@@ -138,7 +139,7 @@ python EcoScopev3IDE.py
 | `EcoScopev3IDE.py` | アプリ本体（v3） |
 | `EcoScopev2IDE.py` | 旧バージョン（v2） |
 | `assets/` | アイコン・画像・効果音 |
-| `解析_東大阪西鴻池/` | 建物シミュレーションの解析結果 |
+| `解析結果/` | 建物シミュレーションの解析結果 |
 
 ---
 
