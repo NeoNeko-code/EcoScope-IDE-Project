@@ -1,8 +1,7 @@
 # ⚡ EcoScope IDE
 
-<p align="center">
   <img src="assets/dashboard.png" alt="EcoScope IDE 建物エネルギーシミュレーター（ダッシュボード）" width="800">
-</p>
+
 **マイコン開発 ✕ 建物エネルギーシミュレーション**
 *1 本のアプリで、書いて・書き込んで・見て・シミュレートする。*
 
