@@ -1,6 +1,7 @@
 # ⚡ EcoScope IDE
 
- 
+<img width="500" height="302" alt="image" src="https://github.com/user-attachments/assets/f0889efe-85dd-4b2c-b671-d803c2f4bfa3" />
+
 **マイコン開発 ✕ 建物エネルギーシミュレーション**
 *1 本のアプリで、書いて・書き込んで・見て・シミュレートする。*
 
@@ -22,6 +23,7 @@
 ```text
  📝 書く   ➜   🔌 書き込む   ➜   📡 見る   ➜   🏢 シミュレート
  Editor        Upload/Debug      Monitor       Building Sim
+                  一つの統合IDE化へ
 ```
 
 > **マイコンの開発から、建物の省エネ・ZEB 検討まで。**
