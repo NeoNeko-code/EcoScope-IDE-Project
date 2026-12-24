@@ -47,6 +47,7 @@
 ---
 
 ## 📝 コードエディタ
+<img width="300" height="120" alt="image" src="https://github.com/user-attachments/assets/4e3ac0a6-21ae-4cbb-b733-5e2bed92d2bf" />
 
 - **対応ファイル**: `.ino` ・ `.cpp` / `.h` ・ `.py`
 - **複数タブ**で、同時に開いて編集
