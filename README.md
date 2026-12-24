@@ -1,5 +1,5 @@
 # ⚡ EcoScope IDE
-<img width="400" height="420" alt="image" src="https://github.com/user-attachments/assets/71538a8e-16b2-4e15-a678-d1207babec3a" />
+<img width="500" height="420" alt="image" src="https://github.com/user-attachments/assets/71538a8e-16b2-4e15-a678-d1207babec3a" />
 
 **マイコン開発 ✕ 建物エネルギーシミュレーション**
 *1 本のアプリで、書いて・書き込んで・見て・シミュレートする。*
