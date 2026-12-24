@@ -1,4 +1,4 @@
-# ⚡ EcoScope IDE
+# 🔭 EcoScope IDE
 
 <img width="500" height="302" alt="image" src="https://github.com/user-attachments/assets/f0889efe-85dd-4b2c-b671-d803c2f4bfa3" />
 
