@@ -1,15 +1,24 @@
 # ⚡ EcoScope IDE
-<img width="500" height="420" alt="image" src="https://github.com/user-attachments/assets/71538a8e-16b2-4e15-a678-d1207babec3a" />
+
+![EcoScope IDE 建物エネルギーシミュレーター（ダッシュボード）](assets/dashboard.png)
 
 **マイコン開発 ✕ 建物エネルギーシミュレーション**
 *1 本のアプリで、書いて・書き込んで・見て・シミュレートする。*
 
-![version](https://img.shields.io/badge/VERSION-v3.00--Ultimate-00FFCC?style=flat-square&labelColor=101012)
-![platform](https://img.shields.io/badge/PLATFORM-Windows-0078D6?style=flat-square&labelColor=101012)
-![python](https://img.shields.io/badge/PYTHON-3.15-3776AB?style=flat-square&labelColor=101012)
-![ui](https://img.shields.io/badge/UI-CustomTkinter-FF8A65?style=flat-square&labelColor=101012)
-![boards](https://img.shields.io/badge/BOARDS-ESP32%20%7C%20Arduino%20%7C%20Pico-66BB6A?style=flat-square&labelColor=101012)
-![lang](https://img.shields.io/badge/LANG-日本語%20%2F%20EN-FFB300?style=flat-square&labelColor=101012)
+![version](https://img.shields.io/badge/%F0%9F%94%96%20VERSION-v3.00--Ultimate-00FFCC?style=flat-square&labelColor=101012)
+![status](https://img.shields.io/badge/%F0%9F%8F%81%20STATUS-正式版-4CAF50?style=flat-square&labelColor=101012)
+![platform](https://img.shields.io/badge/%F0%9F%92%BB%20PLATFORM-Windows-0078D6?style=flat-square&labelColor=101012)
+![python](https://img.shields.io/badge/%F0%9F%90%8D%20PYTHON-3.15-3776AB?style=flat-square&labelColor=101012)
+![ui](https://img.shields.io/badge/%F0%9F%8E%A8%20UI-CustomTkinter-FF8A65?style=flat-square&labelColor=101012)
+![boards](https://img.shields.io/badge/%F0%9F%94%8C%20BOARDS-ESP32%20%7C%20Arduino%20%7C%20Pico-66BB6A?style=flat-square&labelColor=101012)
+![lang](https://img.shields.io/badge/%F0%9F%8C%90%20LANG-日本語%20%2F%20EN-FFB300?style=flat-square&labelColor=101012)
+
+![arduino](https://img.shields.io/badge/%F0%9F%9B%A0%20ARDUINO%20CLI-Auto%20Setup-00979D?style=flat-square&labelColor=101012)
+![serial](https://img.shields.io/badge/%F0%9F%93%A1%20SERIAL-9600%20~%20921600-66BB6A?style=flat-square&labelColor=101012)
+![weather](https://img.shields.io/badge/%F0%9F%8C%A6%20WEATHER-Open--Meteo-03A9F4?style=flat-square&labelColor=101012)
+![zeb](https://img.shields.io/badge/%F0%9F%8F%A2%20SIM-ZEB%20%26%20Energy-FFB300?style=flat-square&labelColor=101012)
+![excel](https://img.shields.io/badge/%F0%9F%93%8A%20EXPORT-Excel%20%28.xlsx%29-217346?style=flat-square&labelColor=101012)
+![resolution](https://img.shields.io/badge/%E2%8F%B1%20RESOLUTION-1%20hour-9575CD?style=flat-square&labelColor=101012)
 
 ```text
  📝 書く   ➜   🔌 書き込む   ➜   📡 見る   ➜   🏢 シミュレート
